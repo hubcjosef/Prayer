@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>美港教會週四禱告會</title>
+  <meta name="description" content="花蓮美港教會週四晚間禱告會，晚上8:00準時開始。" />
+  <meta property="og:title" content="美港教會週四禱告會" />
+  <meta property="og:description" content="晚上8:00準時開始，一同在線上禱告。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Crect width='100%25' height='100%25' fill='%23f0fdf4'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='56' fill='%23065f46' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial'%3E美港教會週四禱告會%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#16a34a" />
+  <style>
+    body {
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial;
+      background: linear-gradient(180deg, #ecfdf5 0%, #f8fafc 100%);
+      color: #0f172a;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(22,163,74,.2);
+      max-width: 700px;
+      width: 90%;
+    }
+    h1 {
+      color: #065f46;
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    h2 {
+      color: #047857;
+      font-weight: 600;
+    }
+    .countdown {
+      font-size: 40px;
+      font-weight: 700;
+      margin: 20px 0;
+      color: #10b981;
+    }
+    .btn {
+      background: linear-gradient(180deg, #16a34a, #059669);
+      border: none;
+      color: white;
+      padding: 16px 28px;
+      font-size: 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+      box-shadow: 0 6px 18px rgba(22,163,74,.25);
+    }
+    footer {
+      margin-top: 20px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🌿 美港教會週四禱告會</h1>
+    <h2>今晚 8:00 準時開始</h2>
+    <div class="countdown" id="countdown">--:--:--</div>
+    <a href="https://line.me/R/meeting/9dfbb600db2f425b8e476f93dd2e1229" target="_blank" class="btn">📞 立即進入禱告會</a>
+    <footer>花蓮美港教會 · © 2025</footer>
+  </div>
+
+  <script>
+    function updateCountdown() {
+      const now = new Date();
+      const target = new Date();
+      target.setHours(20, 0, 0, 0); // 晚上8:00
+      if (now > target) target.setDate(target.getDate() + 7); // 若已過時間，跳到下週
+      const diff = target - now;
+      const h = Math.floor(diff / 1000 / 60 / 60);
+      const m = Math.floor(diff / 1000 / 60) % 60;
+      const s = Math.floor(diff / 1000) % 60;
+      document.getElementById('countdown').textContent =
+        String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
